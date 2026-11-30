@@ -3,17 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Google Tag Manager -->
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DZVYLVBQD6"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
         dataLayer.push(arguments);
       }
       gtag('js', new Date());
-      window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      gtag('config', 'G-DZVYLVBQD6');
     </script>
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NMBX9VTP"></script>
-    <!-- End Google Tag Manager -->
     <title>AI Video, AI Films, UGC &amp; Commercial Ads (USA &amp; UK) | Hype Advertisement Blog</title>
     <meta
       name="description"
@@ -869,16 +868,6 @@
     </style>
   </head>
   <body>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript
-      ><iframe
-        src="https://www.googletagmanager.com/ns.html?id=GTM-NMBX9VTP"
-        height="0"
-        width="0"
-        style="display: none; visibility: hidden"
-      ></iframe
-    ></noscript>
-    <!-- End Google Tag Manager (noscript) -->
     <header>
       <div class="nav-wrap">
         <a href="/" class="brand">
@@ -1304,10 +1293,8 @@
     <script>
       document.addEventListener('click', function (e) {
         var waLink = e.target && e.target.closest ? e.target.closest('a[href*="wa.me"]') : null;
-        if (waLink) {
-          window.dataLayer = window.dataLayer || [];
-          window.dataLayer.push({
-            event: 'whatsapp_click',
+        if (waLink && typeof window.gtag === 'function') {
+          window.gtag('event', 'whatsapp_click', {
             link_url: waLink.getAttribute('href') || '',
             page_route: 'blog',
           });

@@ -3,17 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Google Tag Manager -->
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DZVYLVBQD6"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
         dataLayer.push(arguments);
       }
       gtag('js', new Date());
-      window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      gtag('config', 'G-DZVYLVBQD6');
     </script>
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NMBX9VTP"></script>
-    <!-- End Google Tag Manager -->
     <title>Hype Advertisement | AI Video, AI Films &amp; Commercial Ads</title>
     <meta
       name="description"
@@ -6560,16 +6559,6 @@
     </style>
   </head>
   <body>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript
-      ><iframe
-        src="https://www.googletagmanager.com/ns.html?id=GTM-NMBX9VTP"
-        height="0"
-        width="0"
-        style="display: none; visibility: hidden"
-      ></iframe
-    ></noscript>
-    <!-- End Google Tag Manager (noscript) -->
     <div class="scroll-progress-bar" id="scroll-progress-bar" aria-hidden="true"></div>
 
     <!-- VIP Page Transition Curtain -->
@@ -9517,9 +9506,10 @@
         let isTransitioning = false;
         let hasTrackedInitialRoute = false;
 
-        function trackDataLayerEvent(eventName, params) {
-          window.dataLayer = window.dataLayer || [];
-          window.dataLayer.push(Object.assign({ event: eventName }, params || {}));
+        function trackAnalyticsEvent(eventName, params) {
+          if (typeof window.gtag === 'function') {
+            window.gtag('event', eventName, params || {});
+          }
         }
 
         function setTopbarTheme(route) {
@@ -9539,7 +9529,7 @@
           if (ogUrlTag) ogUrlTag.setAttribute('content', seo.canonical);
 
           if (hasTrackedInitialRoute) {
-            trackDataLayerEvent('virtual_page_view', {
+            trackAnalyticsEvent('page_view', {
               page_path: valid === 'home' ? '/' : valid === 'blog' ? '/blog/' : '/#' + valid,
               page_title: seo.title,
               page_location: seo.canonical,
@@ -9956,7 +9946,7 @@
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: bodyStr,
           }).catch(() => {});
-          trackDataLayerEvent('generate_lead', {
+          trackAnalyticsEvent('generate_lead', {
             form_type: payload.formType,
             page_route: currentRoute,
           });
@@ -9966,7 +9956,7 @@
         document.addEventListener('click', (e) => {
           const waLink = e.target && e.target.closest ? e.target.closest('a[href*="wa.me"]') : null;
           if (waLink) {
-            trackDataLayerEvent('whatsapp_click', {
+            trackAnalyticsEvent('whatsapp_click', {
               link_url: waLink.getAttribute('href') || '',
               page_route: currentRoute,
             });
