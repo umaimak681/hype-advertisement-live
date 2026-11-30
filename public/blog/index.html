@@ -221,10 +221,12 @@
         font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
         scroll-behavior: smooth;
         -webkit-font-smoothing: antialiased;
+        overflow-x: clip;
       }
 
       body {
         min-height: 100vh;
+        overflow-x: clip;
         background:
           radial-gradient(900px 420px at 50% -80px, rgba(123, 43, 230, 0.22), transparent 68%),
           var(--black);
@@ -299,10 +301,65 @@
         font-weight: 600 !important;
       }
 
-      main {
-        max-width: 960px;
+      .blog-page-wrap {
+        max-width: 1320px;
         margin: 0 auto;
-        padding: 60px 20px 96px;
+        padding: 56px 20px 96px;
+        display: grid;
+        grid-template-columns: 160px minmax(0, 1fr) 160px;
+        gap: 28px;
+        align-items: start;
+      }
+
+      main {
+        min-width: 0;
+        width: 100%;
+        max-width: 920px;
+        margin: 0 auto;
+      }
+
+      .ad-rail {
+        position: sticky;
+        top: 92px;
+        width: 160px;
+      }
+
+      .ad-slot {
+        width: 160px;
+        min-height: 600px;
+        border-radius: 14px;
+        border: 1px dashed rgba(225, 190, 255, 0.22);
+        background: rgba(17, 10, 28, 0.45);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 16px 12px;
+        text-align: center;
+      }
+
+      .ad-label {
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: rgba(165, 152, 186, 0.62);
+      }
+
+      .ad-size {
+        font-size: 11px;
+        color: rgba(165, 152, 186, 0.42);
+      }
+
+      @media (max-width: 1219px) {
+        .blog-page-wrap {
+          max-width: 960px;
+          grid-template-columns: 1fr;
+        }
+        .ad-rail {
+          display: none;
+        }
       }
 
       .eyebrow {
@@ -651,17 +708,151 @@
         text-decoration: none;
       }
 
+      .toc::-webkit-scrollbar {
+        display: none;
+      }
+
       @media (max-width: 760px) {
+        .nav-wrap {
+          padding: 12px 14px;
+          gap: 10px;
+        }
+        .brand {
+          font-size: 14.5px;
+        }
+        .brand img {
+          width: 28px;
+          height: 28px;
+        }
+        .nav-links {
+          width: 100%;
+          justify-content: space-between;
+          gap: 4px;
+        }
+        .nav-links a {
+          font-size: 12.5px;
+          padding: 6px 10px;
+        }
+        .blog-page-wrap {
+          padding: 28px 16px 72px;
+        }
+        .eyebrow {
+          font-size: 11px;
+          margin-bottom: 10px;
+        }
+        h1 {
+          font-size: clamp(24px, 6.8vw, 33px);
+          line-height: 1.15;
+          letter-spacing: -0.025em;
+        }
+        .meta {
+          font-size: 12.5px;
+          gap: 6px 10px;
+          margin-top: 14px;
+        }
+        .toc {
+          flex-wrap: nowrap;
+          overflow-x: auto;
+          -webkit-overflow-scrolling: touch;
+          scrollbar-width: none;
+          gap: 8px;
+          margin-top: 18px;
+          padding: 14px 0 18px;
+        }
+        .toc a {
+          flex: 0 0 auto;
+          font-size: 12px;
+          padding: 7px 12px;
+          white-space: nowrap;
+        }
+        article {
+          margin-top: 24px;
+          gap: 20px;
+        }
         section,
         .cta-box {
-          padding: 22px 18px;
+          padding: 20px 16px;
+          border-radius: 14px;
+        }
+        h2 {
+          font-size: clamp(20px, 5.6vw, 25px);
+          line-height: 1.2;
+          margin-bottom: 12px;
+        }
+        p {
+          font-size: 14.5px;
+          line-height: 1.65;
         }
         .grid-2 {
           grid-template-columns: 1fr;
+          gap: 12px;
+          margin-top: 16px;
+        }
+        .card,
+        .case-card {
+          padding: 16px;
+        }
+        .card h3,
+        .case-card h3 {
+          font-size: 16px;
+        }
+        .card p,
+        .case-card p {
+          font-size: 13.8px;
         }
         table {
           display: block;
-          overflow-x: auto;
+          width: 100%;
+          margin-top: 16px;
+        }
+        thead {
+          display: none;
+        }
+        tbody {
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+        }
+        tr {
+          display: block;
+          background: rgba(10, 6, 17, 0.84);
+          border: 1px solid var(--hairline);
+          border-radius: 12px;
+          padding: 14px;
+        }
+        td {
+          display: block;
+          padding: 6px 0;
+          border-bottom: 1px solid rgba(225, 190, 255, 0.08);
+          font-size: 13.5px;
+        }
+        td:last-child {
+          border-bottom: none;
+          padding-bottom: 0;
+        }
+        td::before {
+          content: attr(data-label);
+          display: block;
+          font-size: 10px;
+          font-weight: 700;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          color: var(--orchid);
+          margin-bottom: 3px;
+        }
+        .cta-box h3 {
+          font-size: 20px;
+        }
+        .cta-actions {
+          width: 100%;
+          flex-direction: column;
+        }
+        .btn-primary,
+        .btn-secondary,
+        .btn-outline {
+          width: 100%;
+          justify-content: center;
+          text-align: center;
         }
       }
     </style>
@@ -685,7 +876,17 @@
       </div>
     </header>
 
-    <main>
+    <div class="blog-page-wrap">
+      <!-- Left Sticky Google AdSense Space (160x600 Wide Skyscraper) -->
+      <aside class="ad-rail" aria-label="Left Advertisement">
+        <div class="ad-slot" id="ad-slot-left" data-ad-position="blog-left">
+          <span class="ad-label">Advertisement</span>
+          <span class="ad-size">160 × 600</span>
+          <!-- Paste Google AdSense <ins class="adsbygoogle" style="display:inline-block;width:160px;height:600px" data-ad-client="ca-pub-XXXX" data-ad-slot="XXXX"></ins> here -->
+        </div>
+      </aside>
+
+      <main>
       <div class="eyebrow">
         <span class="dot" aria-hidden="true"></span>
         <span>Hype Advertisement · Agency Blog</span>
@@ -826,24 +1027,24 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>Creative Direction</strong></td>
-                <td>Single-prompt clips without cohesive marketing scripts</td>
-                <td>Director-led scripts, storyboards &amp; 3-second conversion hooks</td>
+                <td data-label="Area"><strong>Creative Direction</strong></td>
+                <td data-label="DIY Tools (Veed, Higgsfield, Seedance, Magi 2, Veo 3)">Single-prompt clips without cohesive marketing scripts</td>
+                <td data-label="Hype Advertisement Studio">Director-led scripts, storyboards &amp; 3-second conversion hooks</td>
               </tr>
               <tr>
-                <td><strong>Visual Consistency</strong></td>
-                <td>Characters &amp; product labels can drift across shots</td>
-                <td>Locked character continuity, clean product framing &amp; cinema color grade</td>
+                <td data-label="Area"><strong>Visual Consistency</strong></td>
+                <td data-label="DIY Tools (Veed, Higgsfield, Seedance, Magi 2, Veo 3)">Characters &amp; product labels can drift across shots</td>
+                <td data-label="Hype Advertisement Studio">Locked character continuity, clean product framing &amp; cinema color grade</td>
               </tr>
               <tr>
-                <td><strong>Editing &amp; Audio</strong></td>
-                <td>Basic browser templates and automated captions</td>
-                <td>Commercial video editing, cinema SFX, voice polish &amp; ad pacing</td>
+                <td data-label="Area"><strong>Editing &amp; Audio</strong></td>
+                <td data-label="DIY Tools (Veed, Higgsfield, Seedance, Magi 2, Veo 3)">Basic browser templates and automated captions</td>
+                <td data-label="Hype Advertisement Studio">Commercial video editing, cinema SFX, voice polish &amp; ad pacing</td>
               </tr>
               <tr>
-                <td><strong>Ad Performance</strong></td>
-                <td>Guesswork across TikTok, Instagram &amp; Meta feeds</td>
-                <td>Engineered for Meta Ads, TikTok &amp; Google PPC with UGC &amp; weekly hook tests</td>
+                <td data-label="Area"><strong>Ad Performance</strong></td>
+                <td data-label="DIY Tools (Veed, Higgsfield, Seedance, Magi 2, Veo 3)">Guesswork across TikTok, Instagram &amp; Meta feeds</td>
+                <td data-label="Hype Advertisement Studio">Engineered for Meta Ads, TikTok &amp; Google PPC with UGC &amp; weekly hook tests</td>
               </tr>
             </tbody>
           </table>
@@ -1060,7 +1261,17 @@
           </div>
         </div>
       </article>
-    </main>
+      </main>
+
+      <!-- Right Sticky Google AdSense Space (160x600 Wide Skyscraper) -->
+      <aside class="ad-rail" aria-label="Right Advertisement">
+        <div class="ad-slot" id="ad-slot-right" data-ad-position="blog-right">
+          <span class="ad-label">Advertisement</span>
+          <span class="ad-size">160 × 600</span>
+          <!-- Paste Google AdSense <ins class="adsbygoogle" style="display:inline-block;width:160px;height:600px" data-ad-client="ca-pub-XXXX" data-ad-slot="XXXX"></ins> here -->
+        </div>
+      </aside>
+    </div>
 
     <footer>
       <p>
