@@ -610,9 +610,9 @@
       }
 
       .site-topbar.is-scrolled {
-        background: rgba(9, 5, 16, 0.78);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
+        background: rgba(9, 5, 16, 0.92);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
         border-bottom: 1px solid var(--hairline-soft);
         pointer-events: auto;
       }
@@ -1014,7 +1014,7 @@
         border-radius: 50%;
         background: var(--brand-grad);
         flex-shrink: 0;
-        animation: pulseHalo 2.6s ease-out infinite;
+        box-shadow: 0 0 8px rgba(223, 100, 183, 0.45);
       }
 
       .hero-about-copy {
@@ -5463,7 +5463,7 @@
         .hero-canvas {
           width: 100%;
           height: auto;
-          padding: calc(96 * var(--u)) calc(28 * var(--u)) calc(44 * var(--u));
+          padding: calc(116 * var(--u)) calc(28 * var(--u)) calc(44 * var(--u));
           display: grid;
           grid-template-columns: 1.05fr 0.95fr;
           column-gap: calc(22 * var(--u));
@@ -5582,7 +5582,7 @@
           padding: 0 calc(20 * var(--u));
           margin-top: calc(44 * var(--u));
           z-index: 9;
-          animation: borderGlowPulse 4.6s ease-in-out infinite;
+          box-shadow: 0 0 0 1px rgba(223, 100, 183, 0.34), 0 14px 36px rgba(123, 43, 230, 0.24);
         }
 
         .hero-logos {
@@ -5766,21 +5766,46 @@
           --u: calc(100vw / 390);
         }
 
+        .site-topbar.is-scrolled {
+          background: rgba(9, 5, 16, 0.96);
+          backdrop-filter: none;
+          -webkit-backdrop-filter: none;
+        }
+
+        .nav-pill,
+        .brand-plate,
+        .pill-growth,
+        .statement-reel-meta,
+        .reel-ctrl-btn {
+          backdrop-filter: none !important;
+          -webkit-backdrop-filter: none !important;
+        }
+
         .topbar-inner,
         .site-topbar.is-scrolled .topbar-inner {
-          padding: calc(12 * var(--u)) calc(12 * var(--u));
+          padding: calc(10 * var(--u)) calc(10 * var(--u));
           gap: calc(6 * var(--u));
+          flex-wrap: nowrap;
+        }
+
+        .topbar-left {
+          gap: calc(6 * var(--u));
+          min-width: 0;
+          flex: 1;
         }
 
         .nav-brand-chip {
-          height: calc(38 * var(--u));
-          padding: calc(4 * var(--u));
+          width: calc(34 * var(--u));
+          height: calc(34 * var(--u));
+          padding: calc(3 * var(--u));
           gap: 0;
+          justify-content: center;
+          flex-shrink: 0;
         }
 
         .nav-brand-logo {
-          width: calc(28 * var(--u));
-          height: calc(28 * var(--u));
+          width: calc(26 * var(--u));
+          height: calc(26 * var(--u));
         }
 
         .nav-brand-text {
@@ -5788,19 +5813,22 @@
         }
 
         .nav-pill {
-          height: calc(38 * var(--u));
+          height: calc(36 * var(--u));
           padding: calc(3 * var(--u));
+          background: rgba(255, 255, 255, 0.96);
+          max-width: 100%;
+          flex-shrink: 1;
         }
 
         .nav-slider {
           top: calc(3 * var(--u));
-          height: calc(32 * var(--u));
+          height: calc(30 * var(--u));
         }
 
         .nav-link {
-          height: calc(32 * var(--u));
-          padding: 0 calc(9 * var(--u));
-          font-size: calc(11.5 * var(--u));
+          height: calc(30 * var(--u));
+          padding: 0 calc(8 * var(--u));
+          font-size: calc(11 * var(--u));
         }
 
         .hero-date {
@@ -5808,10 +5836,11 @@
         }
 
         .btn-contact {
-          width: calc(40 * var(--u));
-          height: calc(40 * var(--u));
+          width: calc(36 * var(--u));
+          height: calc(36 * var(--u));
           padding: 0;
           border-radius: calc(10 * var(--u));
+          flex-shrink: 0;
         }
 
         .btn-contact-label {
@@ -5819,8 +5848,8 @@
         }
 
         .btn-contact svg {
-          width: calc(16 * var(--u));
-          height: calc(16 * var(--u));
+          width: calc(15 * var(--u));
+          height: calc(15 * var(--u));
         }
 
         .hero {
@@ -5843,7 +5872,7 @@
         .hero-canvas {
           width: 100%;
           height: auto;
-          padding: calc(96 * var(--u)) calc(18 * var(--u)) calc(34 * var(--u));
+          padding: calc(108 * var(--u)) calc(18 * var(--u)) calc(34 * var(--u));
           display: grid;
           grid-template-columns: 1fr auto;
           column-gap: calc(10 * var(--u));
@@ -5968,8 +5997,15 @@
           padding: 0 calc(14 * var(--u));
           margin-top: calc(14 * var(--u));
           z-index: 9;
-          animation: borderGlowPulse 4.2s ease-in-out infinite;
-          will-change: transform;
+          background: rgba(20, 10, 34, 0.88);
+          box-shadow: 0 0 0 1px rgba(223, 100, 183, 0.34), 0 12px 28px rgba(123, 43, 230, 0.24);
+          animation: none;
+          will-change: auto;
+        }
+
+        .brand-plate::after {
+          animation: none;
+          display: none;
         }
 
         .brand-plate-logo {
@@ -6007,7 +6043,8 @@
           margin-top: calc(20 * var(--u));
           height: calc(40 * var(--u));
           font-size: calc(12.5 * var(--u));
-          animation: floatBadge 3.6s ease-in-out infinite;
+          background: rgba(255, 255, 255, 0.92);
+          animation: none;
         }
 
         .hero-avail {
@@ -7012,13 +7049,12 @@
               class="statement-reel-video"
               src="/assets/aistudio/hype-showreel.mp4"
               poster="/assets/aistudio/hype-showreel-poster.jpg"
-              autoplay
               playsinline
               webkit-playsinline="true"
               x5-playsinline="true"
               muted
               loop
-              preload="auto"
+              preload="none"
               aria-label="Hype Advertisement AI Films and Commercial Showreel"
             ></video>
             <div class="statement-reel-vignette" aria-hidden="true"></div>
@@ -7910,7 +7946,7 @@
 
             <form
               id="contact-page-form"
-              action="https://script.google.com/macros/s/AKfycbwh8KYhTKD5H9RLnzS1fQdA53B0skhlWdt_OoK9SQwfHru9LfC_2PXC_DEIIf5BQ3Jp/exec"
+              action="https://script.google.com/macros/s/AKfycbzZUpbACdN6WTjRyyQWjNgY9lx0kfJaQGKpXIuzqWmV_mBNHIRp7RTy_OWT5_lUpuKw/exec"
               method="POST"
               enctype="multipart/form-data"
               novalidate
@@ -8826,7 +8862,7 @@
                 </a>
               </div>
 
-              <form class="footer-audit-form" id="footer-audit-form" action="https://script.google.com/macros/s/AKfycbwh8KYhTKD5H9RLnzS1fQdA53B0skhlWdt_OoK9SQwfHru9LfC_2PXC_DEIIf5BQ3Jp/exec" method="POST" novalidate>
+              <form class="footer-audit-form" id="footer-audit-form" action="https://script.google.com/macros/s/AKfycbzZUpbACdN6WTjRyyQWjNgY9lx0kfJaQGKpXIuzqWmV_mBNHIRp7RTy_OWT5_lUpuKw/exec" method="POST" novalidate>
                 <label for="footer-audit-email" class="footer-audit-label">
                   Request a Free 15-Min Ad &amp; Creative Audit
                 </label>
@@ -9161,7 +9197,7 @@
 
         function renderStatementFill(progress) {
           const p = clamp(progress, 0, 1);
-          const quantized = Math.round(p * 120) / 120;
+          const quantized = Math.round(p * 60) / 60;
           if (quantized === lastStmtProgress) return;
           lastStmtProgress = quantized;
 
@@ -9169,27 +9205,30 @@
           if (!total) return;
           const softEdge = 3;
           const cursor = p * (total + softEdge);
+          const useGlow = window.innerWidth > 760;
 
           for (let i = 0; i < total; i++) {
             const t = clamp((cursor - i) / softEdge, 0, 1);
             if (t <= 0) {
               stmtWords[i].style.color = '#4f4363';
-              stmtWords[i].style.textShadow = 'none';
+              if (useGlow) stmtWords[i].style.textShadow = 'none';
             } else if (t < 0.65) {
               const k = t / 0.65;
               const r = Math.round(79 + (232 - 79) * k);
               const g = Math.round(67 + (107 - 67) * k);
               const b = Math.round(99 + (192 - 99) * k);
               stmtWords[i].style.color = 'rgb(' + r + ',' + g + ',' + b + ')';
-              stmtWords[i].style.textShadow = '0 0 22px rgba(232, 107, 192, ' + (0.42 * k).toFixed(2) + ')';
+              if (useGlow) stmtWords[i].style.textShadow = '0 0 18px rgba(232, 107, 192, ' + (0.36 * k).toFixed(2) + ')';
             } else {
               const k = (t - 0.65) / 0.35;
               const r = Math.round(232 + (246 - 232) * k);
               const g = Math.round(107 + (242 - 107) * k);
               const b = Math.round(192 + (251 - 192) * k);
               stmtWords[i].style.color = 'rgb(' + r + ',' + g + ',' + b + ')';
-              stmtWords[i].style.textShadow =
-                k > 0.96 ? 'none' : '0 0 16px rgba(232, 107, 192, ' + (0.42 * (1 - k)).toFixed(2) + ')';
+              if (useGlow) {
+                stmtWords[i].style.textShadow =
+                  k > 0.96 ? 'none' : '0 0 14px rgba(232, 107, 192, ' + (0.36 * (1 - k)).toFixed(2) + ')';
+              }
             }
           }
         }
@@ -9350,45 +9389,11 @@
           }
         }
 
-        // Mobile & Tablet Center-Viewport VIP Spotlight (illuminates cards as user scrolls)
-        let hadTouchFocus = false;
-        function updateTouchFocusCards() {
-          const isTouchOrCompact = !isFinePointer || window.innerWidth <= 1080;
-          if (!isTouchOrCompact) {
-            if (hadTouchFocus) {
-              focusCards.forEach((c) => c.classList.remove('is-in-focus'));
-              hadTouchFocus = false;
-            }
-            return;
-          }
-          hadTouchFocus = true;
-
-          const vh = window.innerHeight || 800;
-          const centerY = vh * 0.52;
-          let closestCard = null;
-          let closestDist = Infinity;
-
-          focusCards.forEach((card) => {
-            const rect = card.getBoundingClientRect();
-            if (rect.width === 0 || rect.height === 0 || card.classList.contains('is-hidden')) {
-              card.classList.remove('is-in-focus');
-              return;
-            }
-            const cardMid = rect.top + rect.height * 0.5;
-            const dist = Math.abs(cardMid - centerY);
-            if (rect.top < vh * 0.78 && rect.bottom > vh * 0.22 && dist < closestDist) {
-              closestDist = dist;
-              closestCard = card;
-            }
-          });
-
-          focusCards.forEach((card) => {
-            card.classList.toggle('is-in-focus', card === closestCard && closestDist < vh * 0.34);
-          });
-        }
+        // Zero-thrash no-op (prevents 20x getBoundingClientRect per scroll frame on mobile)
+        function updateTouchFocusCards() {}
 
         /* ===================================================================
-           7. HOME LOAD CHOREOGRAPHY (WEB ANIMATIONS API)
+           7. SNAPPY HOME LOAD CHOREOGRAPHY (WEB ANIMATIONS API)
            =================================================================== */
         const heroPhotoImg = document.getElementById('hero-photo-img');
         const heroNavWrap = document.querySelector('[data-hero-nav]');
@@ -9399,84 +9404,82 @@
 
         function runHomeEntrance(includeNav) {
           requestAnimationFrame(() => {
-            requestAnimationFrame(() => {
-              titleLines.forEach((line, idx) => {
-                line.animate(
-                  [
-                    { transform: 'translateY(118%) skewY(4.5deg)', opacity: 0 },
-                    { transform: 'translateY(0%) skewY(0deg)', opacity: 1 },
-                  ],
-                  {
-                    duration: 1100,
-                    delay: 110 + idx * 135,
-                    easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
-                    fill: 'both',
-                  }
-                );
-              });
-
-              if (heroPhotoImg) {
-                heroPhotoImg.animate(
-                  [
-                    { transform: 'translate3d(0, 44px, 0) scale(0.94)', opacity: 0 },
-                    { transform: 'translate3d(0, 0, 0) scale(1)', opacity: 1 },
-                  ],
-                  {
-                    duration: 1100,
-                    delay: 60,
-                    easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
-                    fill: 'both',
-                  }
-                );
-              }
-
-              if (includeNav && heroNavWrap) {
-                heroNavWrap.animate(
-                  [
-                    { transform: 'translateY(-24px)', opacity: 0 },
-                    { transform: 'translateY(0px)', opacity: 1 },
-                  ],
-                  {
-                    duration: 820,
-                    delay: 80,
-                    easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
-                    fill: 'both',
-                  }
-                );
-              }
-
-              staggerItems.forEach((el, idx) => {
-                if (window.innerWidth <= 1080 && (el.classList.contains('stats-frame') || el.classList.contains('out-now'))) {
-                  return;
+            titleLines.forEach((line, idx) => {
+              line.animate(
+                [
+                  { transform: 'translateY(105%)', opacity: 0 },
+                  { transform: 'translateY(0%)', opacity: 1 },
+                ],
+                {
+                  duration: 620,
+                  delay: 40 + idx * 65,
+                  easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+                  fill: 'both',
                 }
-                el.animate(
-                  [
-                    { transform: 'translateY(26px) scale(0.97)', opacity: 0 },
-                    { transform: 'translateY(0px) scale(1)', opacity: 1 },
-                  ],
-                  {
-                    duration: 840,
-                    delay: 170 + idx * 70,
-                    easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
-                    fill: 'both',
-                  }
-                );
-              });
-
-              if (qProgressFill) {
-                qProgressFill.animate(
-                  [{ transform: 'scaleX(0)' }, { transform: 'scaleX(0.76)' }],
-                  {
-                    duration: 1300,
-                    delay: 540,
-                    easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-                    fill: 'forwards',
-                  }
-                );
-              }
-
-              heroCounters.forEach((el) => animateCounter(el, 1600));
+              );
             });
+
+            if (heroPhotoImg) {
+              heroPhotoImg.animate(
+                [
+                  { transform: 'translate3d(0, 24px, 0) scale(0.97)', opacity: 0 },
+                  { transform: 'translate3d(0, 0, 0) scale(1)', opacity: 1 },
+                ],
+                {
+                  duration: 640,
+                  delay: 20,
+                  easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+                  fill: 'both',
+                }
+              );
+            }
+
+            if (includeNav && heroNavWrap) {
+              heroNavWrap.animate(
+                [
+                  { transform: 'translateY(-14px)', opacity: 0 },
+                  { transform: 'translateY(0px)', opacity: 1 },
+                ],
+                {
+                  duration: 480,
+                  delay: 20,
+                  easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+                  fill: 'both',
+                }
+              );
+            }
+
+            staggerItems.forEach((el, idx) => {
+              if (window.innerWidth <= 1080 && (el.classList.contains('stats-frame') || el.classList.contains('out-now'))) {
+                return;
+              }
+              el.animate(
+                [
+                  { transform: 'translateY(18px)', opacity: 0 },
+                  { transform: 'translateY(0px)', opacity: 1 },
+                ],
+                {
+                  duration: 520,
+                  delay: 80 + idx * 45,
+                  easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+                  fill: 'both',
+                }
+              );
+            });
+
+            if (qProgressFill) {
+              qProgressFill.animate(
+                [{ transform: 'scaleX(0)' }, { transform: 'scaleX(0.76)' }],
+                {
+                  duration: 900,
+                  delay: 260,
+                  easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                  fill: 'forwards',
+                }
+              );
+            }
+
+            heroCounters.forEach((el) => animateCounter(el, 1100));
           });
         }
 
@@ -9674,26 +9677,26 @@
               { transform: 'scaleY(0)', transformOrigin: 'bottom center', opacity: 0.96 },
               { transform: 'scaleY(1)', transformOrigin: 'bottom center', opacity: 1 },
             ],
-            { duration: 320, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', fill: 'forwards' }
+            { duration: 170, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', fill: 'forwards' }
           );
 
           if (pageCurtainLogo) {
             pageCurtainLogo.animate(
               [
-                { opacity: 0, transform: 'scale(0.75)' },
+                { opacity: 0, transform: 'scale(0.85)' },
                 { opacity: 1, transform: 'scale(1)' },
               ],
-              { duration: 260, delay: 90, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+              { duration: 150, delay: 30, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
             );
           }
 
           if (pageCurtainLabel) {
             pageCurtainLabel.animate(
               [
-                { opacity: 0, transform: 'translateY(8px)' },
+                { opacity: 0, transform: 'translateY(6px)' },
                 { opacity: 1, transform: 'translateY(0)' },
               ],
-              { duration: 240, delay: 120, easing: 'ease-out', fill: 'forwards' }
+              { duration: 140, delay: 40, easing: 'ease-out', fill: 'forwards' }
             );
           }
 
@@ -9704,15 +9707,15 @@
               pageCurtainLogo.animate(
                 [
                   { opacity: 1, transform: 'scale(1)' },
-                  { opacity: 0, transform: 'scale(1.12)' },
+                  { opacity: 0, transform: 'scale(1.08)' },
                 ],
-                { duration: 220, easing: 'ease-in', fill: 'forwards' }
+                { duration: 140, easing: 'ease-in', fill: 'forwards' }
               );
             }
             if (pageCurtainLabel) {
               pageCurtainLabel.animate(
                 [{ opacity: 1 }, { opacity: 0 }],
-                { duration: 180, fill: 'forwards' }
+                { duration: 120, fill: 'forwards' }
               );
             }
 
@@ -9721,7 +9724,7 @@
                 { transform: 'scaleY(1)', transformOrigin: 'top center', opacity: 1 },
                 { transform: 'scaleY(0)', transformOrigin: 'top center', opacity: 0.96 },
               ],
-              { duration: 400, delay: 80, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+              { duration: 200, delay: 20, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
             );
 
             exitAnim.onfinish = () => {
@@ -9947,7 +9950,7 @@
           });
         }
 
-        const HYPE_FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwh8KYhTKD5H9RLnzS1fQdA53B0skhlWdt_OoK9SQwfHru9LfC_2PXC_DEIIf5BQ3Jp/exec';
+        const HYPE_FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzZUpbACdN6WTjRyyQWjNgY9lx0kfJaQGKpXIuzqWmV_mBNHIRp7RTy_OWT5_lUpuKw/exec';
         const MAX_ATTACHMENT_BYTES = 5 * 1024 * 1024; // 5MB
 
         function formatFileSize(bytes) {
@@ -9985,49 +9988,54 @@
           openModal('thankyou');
         }
 
-        // Reliable delivery via Google Apps Script (supports real 5MB file attachments + client auto-reply)
-        async function deliverAgencyEmail(fields, file) {
-          const payload = {
-            subject: fields._subject || 'New Inquiry | Hype Advertisement',
-            replyTo: fields._replyto || '',
-            clientEmail: fields._replyto || '',
-            clientName: fields['Full Name'] || '',
-            formType: fields.Form || 'Website Inquiry',
-            fields: Object.fromEntries(
-              Object.entries(fields).filter(([k]) => !k.startsWith('_'))
-            ),
-            attachment: file ? await readFileAsBase64(file) : null,
-          };
-          const bodyStr = JSON.stringify(payload);
-          let result = { success: true };
-          try {
-            const res = await fetch(HYPE_FORM_ENDPOINT, {
-              method: 'POST',
-              redirect: 'follow',
-              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-              body: bodyStr,
-            });
-            const text = await res.text();
-            try {
-              const parsed = JSON.parse(text);
-              if (parsed && typeof parsed === 'object') result = parsed;
-            } catch (_) {}
-          } catch (_) {
+        // Instant non-blocking background delivery via Google Apps Script (supports 5MB attachments + client auto-reply)
+        function deliverAgencyEmail(fields, file) {
+          const buildAndSend = async () => {
+            let attachmentObj = null;
+            if (file) {
+              try {
+                attachmentObj = await readFileAsBase64(file);
+              } catch (_) {}
+            }
+            const payload = {
+              subject: fields._subject || 'New Inquiry | Hype Advertisement',
+              replyTo: fields._replyto || '',
+              clientEmail: fields._replyto || '',
+              clientName: fields['Full Name'] || '',
+              formType: fields.Form || 'Website Inquiry',
+              fields: Object.fromEntries(
+                Object.entries(fields).filter(([k]) => !k.startsWith('_'))
+              ),
+              attachment: attachmentObj,
+            };
+            const bodyStr = JSON.stringify(payload);
+            const canKeepalive = bodyStr.length < 60000;
             try {
               await fetch(HYPE_FORM_ENDPOINT, {
                 method: 'POST',
-                mode: 'no-cors',
-                keepalive: bodyStr.length < 60000,
+                redirect: 'follow',
+                keepalive: canKeepalive,
                 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                 body: bodyStr,
               });
-            } catch (__) {}
-          }
+            } catch (_) {
+              try {
+                await fetch(HYPE_FORM_ENDPOINT, {
+                  method: 'POST',
+                  mode: 'no-cors',
+                  keepalive: canKeepalive,
+                  headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                  body: bodyStr,
+                });
+              } catch (__) {}
+            }
+          };
+
           trackAnalyticsEvent('generate_lead', {
-            form_type: payload.formType,
+            form_type: fields.Form || 'Website Inquiry',
             page_route: currentRoute,
           });
-          return result;
+          buildAndSend();
         }
 
         document.addEventListener('click', (e) => {
@@ -10043,7 +10051,7 @@
         const footerAuditForm = document.getElementById('footer-audit-form');
         const footerAuditStatus = document.getElementById('footer-audit-status');
         if (footerAuditForm && footerAuditStatus) {
-          footerAuditForm.addEventListener('submit', async (e) => {
+          footerAuditForm.addEventListener('submit', (e) => {
             e.preventDefault();
             const input = footerAuditForm.querySelector('#footer-audit-email');
             const email = input ? input.value.trim() : '';
@@ -10052,24 +10060,14 @@
               footerAuditStatus.textContent = 'Please enter a valid work email address.';
               return;
             }
-            const submitBtn = footerAuditForm.querySelector('button[type="submit"]');
-            const origBtnText = submitBtn ? submitBtn.textContent : '';
-            if (submitBtn) {
-              submitBtn.disabled = true;
-              submitBtn.textContent = 'Sending...';
-            }
             const subject = 'Free 15-Min Ad & Creative Audit Request | Hype Advertisement';
-            await deliverAgencyEmail({
+            deliverAgencyEmail({
               _subject: subject,
               _replyto: email,
               Form: 'Free 15-Min Ad & Creative Audit',
               'Client Email': email,
               Source: window.location.href,
             });
-            if (submitBtn) {
-              submitBtn.disabled = false;
-              submitBtn.textContent = origBtnText;
-            }
             footerAuditStatus.classList.remove('is-error');
             footerAuditStatus.textContent = '✓ Audit request received for ' + email + '!';
             footerAuditForm.reset();
@@ -10167,14 +10165,12 @@
         const contactPageForm = document.getElementById('contact-page-form');
         const cpStatus = document.getElementById('cp-status');
         if (contactPageForm && cpStatus) {
-          contactPageForm.addEventListener('submit', async (e) => {
+          contactPageForm.addEventListener('submit', (e) => {
             e.preventDefault();
             const name = contactPageForm.querySelector('#cp-name').value.trim();
             const email = contactPageForm.querySelector('#cp-email').value.trim();
             const brand = contactPageForm.querySelector('#cp-brand').value.trim();
             const brief = contactPageForm.querySelector('#cp-brief').value.trim();
-            const submitBtn = contactPageForm.querySelector('button[type="submit"]');
-            const submitSpan = submitBtn ? submitBtn.querySelector('span') : null;
             const selectedServices = Array.from(
               contactPageForm.querySelectorAll('[data-chip-group="services"] .is-selected')
             ).map((c) => c.dataset.value);
@@ -10193,14 +10189,7 @@
             const svcSummary = selectedServices.length ? selectedServices.join(', ') : 'General Advertising';
             const subject = 'New Campaign Brief from ' + name + ' | Hype Advertisement';
             const attachedFile = selectedBriefFile;
-            const origSubmitText = submitSpan ? submitSpan.textContent : (submitBtn ? submitBtn.textContent : '');
-            if (submitBtn) submitBtn.disabled = true;
-            if (submitSpan) {
-              submitSpan.textContent = 'Sending Brief...';
-            } else if (submitBtn) {
-              submitBtn.textContent = 'Sending Brief...';
-            }
-            await deliverAgencyEmail(
+            deliverAgencyEmail(
               {
                 _subject: subject,
                 _replyto: email,
@@ -10216,12 +10205,6 @@
               },
               attachedFile
             );
-            if (submitBtn) submitBtn.disabled = false;
-            if (submitSpan) {
-              submitSpan.textContent = origSubmitText;
-            } else if (submitBtn) {
-              submitBtn.textContent = origSubmitText;
-            }
             cpStatus.classList.remove('is-error');
             cpStatus.textContent =
               '✓ Campaign brief sent for ' + name + '! Our team will reply to ' + email + ' within 12 hours.';
@@ -10576,28 +10559,32 @@
 
           if (currentRoute !== 'home') return;
 
-          // Smooth scroll parallax only while hero is near viewport
+          // Smooth scroll parallax only on desktop/tablet (never pushes mobile title into navbar)
           if (currentScrollY < vh * 1.45) {
-            const heroRatio = clamp(currentScrollY / Math.max(vh * 1.1, 600), 0, 1.4);
-            if (heroPhotoStage && vw > 760) {
-              const imgY = heroRatio * (vw <= 1080 ? 44 : 84);
-              const imgScale = 1 + heroRatio * 0.045;
-              heroPhotoStage.style.transform =
-                'translate3d(0, ' + imgY.toFixed(2) + 'px, 0) scale(' + imgScale.toFixed(4) + ')';
-            } else if (heroPhotoStage) {
-              heroPhotoStage.style.transform = '';
-            }
-            if (brandPlateEl) {
-              const plateY = heroRatio * (vw <= 760 ? -20 : -28);
-              brandPlateEl.style.transform = 'translate3d(0, ' + plateY.toFixed(2) + 'px, 0)';
-            }
-            if (heroTitleEl) {
-              const titleY = heroRatio * (vw <= 760 ? -18 : -32);
-              heroTitleEl.style.transform = 'translate3d(0, ' + titleY.toFixed(2) + 'px, 0)';
+            if (vw > 760) {
+              const heroRatio = clamp(currentScrollY / Math.max(vh * 1.1, 600), 0, 1.4);
+              if (heroPhotoStage) {
+                const imgY = heroRatio * (vw <= 1080 ? 36 : 74);
+                const imgScale = 1 + heroRatio * 0.04;
+                heroPhotoStage.style.transform =
+                  'translate3d(0, ' + imgY.toFixed(2) + 'px, 0) scale(' + imgScale.toFixed(4) + ')';
+              }
+              if (brandPlateEl) {
+                const plateY = heroRatio * -24;
+                brandPlateEl.style.transform = 'translate3d(0, ' + plateY.toFixed(2) + 'px, 0)';
+              }
+              if (heroTitleEl) {
+                const titleY = heroRatio * -26;
+                heroTitleEl.style.transform = 'translate3d(0, ' + titleY.toFixed(2) + 'px, 0)';
+              }
+            } else {
+              if (heroPhotoStage && heroPhotoStage.style.transform) heroPhotoStage.style.transform = '';
+              if (brandPlateEl && brandPlateEl.style.transform) brandPlateEl.style.transform = '';
+              if (heroTitleEl && heroTitleEl.style.transform) heroTitleEl.style.transform = '';
             }
           }
 
-          if (qCardImg && currentScrollY < vh * 1.6) {
+          if (qCardImg && vw > 760 && currentScrollY < vh * 1.6) {
             const qRect = qCardImg.getBoundingClientRect();
             if (qRect.top < vh && qRect.bottom > 0) {
               const qRatio = clamp((vh - qRect.top) / (vh + qRect.height), 0, 1);
